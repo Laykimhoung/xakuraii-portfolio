@@ -1,0 +1,34 @@
+/* Fire Button — hover flames for the navigation. */
+.fire-cursor-canvas {
+  transition: opacity 0.18s ease;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .fire-btn {
+    overflow: visible;
+    isolation: isolate;
+  }
+
+  /* The cursor ring steps aside while a nav part is burning, so the flames
+     trace the nav outline instead of the link text. */
+  html:has(.fire-btn.fb-on) .fire-cursor-canvas {
+    opacity: 0;
+  }
+
+  html.fire-cursor-on .navwrap,
+  html.fire-cursor-on .navwrap * {
+    cursor: auto !important;
+  }
+
+  html.fire-cursor-on .navwrap a,
+  html.fire-cursor-on .navwrap button {
+    cursor: pointer !important;
+  }
+}
+
+.fire-btn > .fb-fire {
+  position: absolute;
+  z-index: -1;
+  display: block;
+  pointer-events: none;
+}
